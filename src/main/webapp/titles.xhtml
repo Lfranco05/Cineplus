@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+<h:head><title>Títulos - Cineplus</title></h:head>
+<h:body>
+    <h:form>
+        <h2>Gestión de Títulos</h2>
+
+        <p:dataTable value="#{mediaTitleBean.lista}" var="t" editable="true">
+            <p:column headerText="ID">#{t.mediaTitleId}</p:column>
+            <p:column headerText="Nombre">#{t.titleName}</p:column>
+            <p:column headerText="Tipo">#{t.titleType}</p:column>
+            <p:column headerText="Año">#{t.releaseYear}</p:column>
+            <p:column headerText="Acciones">
+                <p:commandButton value="Eliminar" action="#{mediaTitleBean.eliminar(t.mediaTitleId)}" update="@form"/>
+            </p:column>
+        </p:dataTable>
+
+        <h3>Nuevo título</h3>
+        <p:panelGrid columns="2">
+            <p:outputLabel value="Nombre:"/>
+            <p:inputText value="#{mediaTitleBean.selected.titleName}" required="true"/>
+            <p:outputLabel value="Tipo:"/>
+            <p:selectOneMenu value="#{mediaTitleBean.selected.titleType}">
+                <f:selectItem itemLabel="Seleccione..." noSelectionOption="true"/>
+                <f:selectItems value="#{TitleType.values()}" var="tp" itemValue="#{tp}" itemLabel="#{tp}"/>
+            </p:selectOneMenu>
+            <p:outputLabel value="Año:"/>
+            <p:inputText value="#{mediaTitleBean.selected.releaseYear}"/>
+            <p:commandButton value="Guardar" action="#{mediaTitleBean.guardar}" update="@form"/>
+        </p:panelGrid>
+    </h:form>
+</h:body>
+</html>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd"
+             version="3.0">
+
+    <!-- Unidad de persistencia para el proyecto Cineplus -->
+    <persistence-unit name="CineplusPU" transaction-type="JTA">
+
+        <!-- Datasource interno de WildFly (no necesita configuración externa) -->
+        <jta-data-source>java:jboss/datasources/ExampleDS</jta-data-source>
+
+        <!-- Registro de entidades -->
+        <class>com.lfranco.cineplus.entity.MediaTitle</class>
+        <class>com.lfranco.cineplus.entity.MovieGenre</class>
+        <class>com.lfranco.cineplus.entity.MediaFile</class>
+        <class>com.lfranco.cineplus.entity.TitleType</class>
+        <class>com.lfranco.cineplus.entity.FileType</class>
+
+        <!-- Propiedades JPA / Hibernate -->
+        <properties>
+            <!-- Generación automática del esquema -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+
+            <!-- Mostrar SQL en consola -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+
+            <!-- Dialecto compatible con la base H2 de WildFly -->
+            <property name="hibernate.dialect" value="org.hibernate.dialect.H2Dialect"/>
+        </properties>
+    </persistence-unit>
+</persistence>
